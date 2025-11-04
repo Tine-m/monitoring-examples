@@ -1,11 +1,11 @@
 
-# Production-Ready Examples (Java Web Apps)
+# Getting Production Ready with Monitoring (Java Web App examples)
 
-Three minimal web app examples to teach **logging + monitoring**:
+Two minimal web app examples illustrating  **monitoring**:
 
-1. **plain-java/** — no Spring, built-in HttpServer. Exposes `/hello` and `/metrics`.
+1. **spring-boot-manual/** — Spring Boot with a manual `/metrics` endpoint.
 2. **spring-boot-micrometer/** — Spring Boot + Actuator + Micrometer Prometheus. Exposes `/hello` and `/actuator/prometheus`.
-3. **spring-boot-manual/** — Spring Boot with a manual `/metrics` endpoint (no Micrometer).
+
 
 ## How to run (each app folder)
 
@@ -13,11 +13,12 @@ Three minimal web app examples to teach **logging + monitoring**:
 cd <one-of-the-folders>
 docker compose up --build
 ```
+Currently the micrometer example only runs via IntellJ, not docker-compose (bug needs to get fixed)
 
 - App endpoints:
-  - Plain Java: http://localhost:8080/hello and http://localhost:8080/metrics
+  - Spring Boot (manual): http://localhost:8080/hello and http://localhost:8080/metrics
   - Spring Boot + Micrometer: http://localhost:8081/hello and http://localhost:8081/actuator/prometheus
-  - Spring Boot (manual): http://localhost:8082/hello and http://localhost:8082/metrics
+
 - Prometheus: http://localhost:9090
 - Grafana: http://localhost:3000 (default admin/admin)
 
